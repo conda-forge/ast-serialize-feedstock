@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   version: "0.13.1"
-  python_check_max: "3.14"
+  python_check_max: "3.15"
   cargo_wrapper: cargo-auditable-wrapper${{ ".sh" if unix else ".bat" }}
 
 package:
@@ -11,7 +11,7 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/a/ast-serialize/ast_serialize-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/a/ast-serialize/ast_serialize-${{ version }}.tar.gz
   sha256: 401cc84e8888d4d76f2c8d296fa006ed1a5ff993b6aff90dd777c03973efd025
 
 build:
@@ -69,8 +69,6 @@ requirements:
 tests:
   - package_contents:
       strict: true
-      files:
-        - etc/conda/test-files/ast-serialize/**
       site_packages:
         - ast_serialize/**
         - ast_serialize-${{ version }}.dist-info/**
